@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen w-full bg-[#eeeeee] flex items-center justify-center p-4 md:p-8 overflow-x-hidden">
@@ -10,7 +12,9 @@ function LoginPage() {
         <div className="relative min-h-137.5 lg:min-h-0 rounded-2xl overflow-hidden bg-linear-to-br from-[#0878f9] via-[#159df5] to-[#0078ed] p-6 md:p-8">
           {/* Header */}
           <div className="flex justify-between items-center text-white">
-            <h2 className="text-xl font-bold tracking-tight">LumeLink</h2>
+            <h2 className="text-xl font-bold tracking-tight">
+              Banking Management System
+            </h2>
 
             <button className="flex items-center gap-3 text-xs">
               Back to website
@@ -205,9 +209,14 @@ function LoginPage() {
           {/* Register Link */}
           <p className="text-center text-xs text-gray-500 mt-5">
             Don't have an account?
-            <a href="#" className="text-blue-500 font-semibold ml-1">
+            <span
+              onClick={() => {
+                navigate("/register");
+              }}
+              className="text-blue-500 font-semibold ml-1 cursor-pointer"
+            >
               Sign up
-            </a>
+            </span>
           </p>
 
           {/* Divider */}
